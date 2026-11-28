@@ -8,6 +8,10 @@ namespace XIVLauncher.Core.Components.SettingsPage.Tabs;
 
 public class SettingsTabTroubleshooting : SettingsTab
 {
+    public SettingsTabTroubleshooting(LauncherApp app)
+        : base(app)
+    {
+    }
     public override SettingsEntry[] Entries { get; } =
     {
         new SettingsEntry<bool>(Strings.DisableGameoverlayRendererHack, Strings.DisableGameoverlayRendererHackDescription, () => Program.Config.FixLDP ?? false, x => Program.Config.FixLDP = x)
@@ -66,16 +70,13 @@ public class SettingsTabTroubleshooting : SettingsTab
 
         if (ImGui.Button(Strings.ClearWINEPrefixTroubleshootingButton))
         {
-            Program.ClearPrefix();
+            this.App.ShowConfirm(Strings.ConfirmClearWinePrefix, () => Program.ClearPrefix());
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearWINEPrefixTroubleshooting);
 
         if (ImGui.Button(Strings.ClearManagedCompatToolsTroubleshootingButton))
         {
-            Program.ClearTools(true);
-            Program.WineManager.Reload();
-            Program.DxvkManager.Reload();
-            Program.NvapiManager.Reload();
+            this.App.ShowConfirm(Strings.ConfirmClearCompatTools, () => Program.clearTools());
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearManagedCompatToolsTroubleshooting);
 
@@ -87,7 +88,7 @@ public class SettingsTabTroubleshooting : SettingsTab
 
         if (ImGui.Button(Strings.ClearDalamudTroubleshootingButton))
         {
-            Program.ClearDalamud(true);
+            this.App.ShowConfirm(Strings.ConfirmClearDalamud, () => Program.ClearDalamud(true));
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearDalamudFilesTroubleshooting);
 
@@ -97,22 +98,36 @@ public class SettingsTabTroubleshooting : SettingsTab
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearDalamudPluginsTroubleshooting);
 
+        if (ImGui.Button(Strings.ClearInstalledPluginsTroubleshootingButton))
+        {
+            this.App.ShowConfirm(Strings.ConfirmClearInstalledPlugins, () => Program.ClearInstalledPlugins());
+        }
+        ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearInstalledPluginsTroubleshooting);
+
         if (ImGui.Button(Strings.ClearAllLogsTroubleshootingButton))
         {
-            Program.ClearLogs(true);
+            this.App.ShowConfirm(Strings.ConfirmClearLogs, () => Program.ClearLogs(true));
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearAllLogsTroubleshooting);
 
         if (ImGui.Button(Strings.ResetSettingsTroubleshootingButton))
         {
-            Program.ClearSettings(true);
+            this.App.ShowConfirm(Strings.ConfirmClearSettings, () => Program.ClearSettings(true));
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ResetSettingsTroubleshooting);
 
         if (ImGui.Button(Strings.ResetAllTroubleshootingButton))
         {
-            Program.ClearAll(true);
+            this.App.ShowConfirm(Strings.ConfirmClearEverything, () => Program.ClearAll(true));
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ResetAllTroubleshooting);
+    }
+
+    private void clearTools()
+    {
+        Program.ClearTools(true);
+        Program.WineManager.Reload();
+        Program.DxvkManager.Reload();
+        Program.NvapiManager.Reload();
     }
 }

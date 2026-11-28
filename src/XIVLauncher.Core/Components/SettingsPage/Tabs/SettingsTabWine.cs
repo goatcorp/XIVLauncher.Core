@@ -21,7 +21,8 @@ public class SettingsTabWine : SettingsTab
 
     private SettingsEntry<string> wineCustomBinaryPath;
 
-    public SettingsTabWine()
+    public SettingsTabWine(LauncherApp app)
+        : base(app)
     {
         Entries = new SettingsEntry[]
         {

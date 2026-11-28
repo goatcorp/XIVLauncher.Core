@@ -10,11 +10,14 @@ namespace XIVLauncher.Core.Components.SettingsPage.Tabs;
 
 public class SettingsTabGame : SettingsTab
 {
-    public override SettingsEntry[] Entries { get;  }
     private readonly SettingsEntry<bool> enableDiscordRpc;
     private readonly SettingsEntry<bool> enableDiscordRpcCustomPort;
 
-    public SettingsTabGame()
+    public SettingsTabGame(LauncherApp app)
+        : base(app)
+    {
+    }
+    public override SettingsEntry[] Entries { get; } =
     {
         this.Entries = new SettingsEntry[]
         {

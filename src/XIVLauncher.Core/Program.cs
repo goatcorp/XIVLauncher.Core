@@ -609,11 +609,10 @@ sealed class Program
         }
     }
 
-    public static void ClearPlugins()
+    public static void ClearInstalledPlugins()
     {
         storage.GetFolder("installedPlugins").Delete(true);
         storage.GetFolder("installedPlugins");
-        if (storage.GetFile("dalamudConfig.json").Exists) storage.GetFile("dalamudConfig.json").Delete();
     }
 
     public static void ClearTools(bool tsbutton = false)
@@ -654,7 +653,7 @@ sealed class Program
     {
         ClearSettings(tsbutton);
         ClearPrefix();
-        ClearPlugins();
+        ClearInstalledPlugins();
         ClearDalamud(tsbutton);
         ClearTools(tsbutton);
         ClearLogs(true);
