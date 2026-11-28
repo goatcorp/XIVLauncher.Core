@@ -1466,6 +1466,12 @@ namespace XIVLauncher.Core.Resources.Localization {
             }
         }
         
+        internal static string ConfirmClearNvngx {
+            get {
+                return ResourceManager.GetString("ConfirmClearNvngx", resourceCulture);
+            }
+        }
+        
         internal static string ConfirmClearCompatTools {
             get {
                 return ResourceManager.GetString("ConfirmClearCompatTools", resourceCulture);

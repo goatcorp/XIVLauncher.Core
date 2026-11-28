@@ -82,7 +82,7 @@ public class SettingsTabTroubleshooting : SettingsTab
 
         if (ImGui.Button(Strings.ClearNvngxTroubleshootingButton))
         {
-            this.App.ShowConfirm("Are you sure you want to clear the Nvngx files?", () => Program.ClearNvngx());
+            this.App.ShowConfirm(Strings.ConfirmClearNvngx, () => Program.ClearNvngx());
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearNvngxTroubleshooting);
 

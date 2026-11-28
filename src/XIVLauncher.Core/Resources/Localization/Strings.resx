@@ -782,6 +782,9 @@ Recommended: --force-grab-cursor -f -H (vertical res).</value>
     <data name="ConfirmClearWinePrefix" xml:space="preserve">
         <value>Are you sure you want to clear the Wine prefix?</value>
     </data>
+    <data name="ConfirmClearNvngx" xml:space="preserve">
+        <value>Are you sure you want to clear the Nvngx files?</value>
+    </data>
     <data name="ConfirmClearCompatTools" xml:space="preserve">
         <value>Are you sure you want to delete the managed Wine and Dxvk downloads?</value>
     </data>

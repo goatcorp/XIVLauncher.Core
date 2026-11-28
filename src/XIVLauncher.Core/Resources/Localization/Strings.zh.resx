@@ -798,4 +798,7 @@ Recommended: --force-grab-cursor -f -H (vertical res).</value>
     <data name="ClearNvngxTroubleshootingButton" xml:space="preserve">
             <value>Clear Nvngx</value>
         </data>
+    <data name="ConfirmClearNvngx" xml:space="preserve">
+            <value>Are you sure you want to clear the Nvngx files?</value>
+        </data>
 </root>
