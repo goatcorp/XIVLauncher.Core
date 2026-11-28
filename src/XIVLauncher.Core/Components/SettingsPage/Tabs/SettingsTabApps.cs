@@ -6,7 +6,8 @@ namespace XIVLauncher.Core.Components.SettingsPage.Tabs;
 
 public class SettingsTabApps : SettingsTab
 {
-    public SettingsTabApps()
+    public SettingsTabApps(LauncherApp app)
+        : base(app)
     {
         Entries = new SettingsEntry[]
         {

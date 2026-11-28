@@ -128,7 +128,7 @@ public class OtpEntryPage : Page
             ImGui.SameLine();
             ImGui.SetNextItemWidth(PASTE_ICON_WIDTH);
             ImGui.PushFont(FontManager.IconFont, 0.0f);
-            if(ImGui.Button(FontAwesomeIcon.Paste.ToIconString(), new Vector2(PASTE_ICON_WIDTH, ImGuiHelpers.ScaleFloat(28)))
+            if(ImGui.Button(FontAwesomeIcon.Paste.ToIconString(), new Vector2(PASTE_ICON_WIDTH, ImGuiHelpers.ScaleFloat(28))))
             {
                 this.otp = ImGui.GetClipboardTextS();
                 doEnter = true;

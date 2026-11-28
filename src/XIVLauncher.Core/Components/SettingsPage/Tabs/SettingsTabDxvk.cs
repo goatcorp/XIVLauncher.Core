@@ -17,7 +17,8 @@ public class SettingsTabDxvk : SettingsTab
 
     private SettingsEntry<bool> protonDxvkSetting;
 
-    public SettingsTabDxvk()
+    public SettingsTabDxvk(LauncherApp app)
+        : base(app)
     {
         Entries = new SettingsEntry[]
         {

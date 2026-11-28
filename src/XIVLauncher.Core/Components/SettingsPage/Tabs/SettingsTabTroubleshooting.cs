@@ -76,13 +76,13 @@ public class SettingsTabTroubleshooting : SettingsTab
 
         if (ImGui.Button(Strings.ClearManagedCompatToolsTroubleshootingButton))
         {
-            this.App.ShowConfirm(Strings.ConfirmClearCompatTools, () => Program.clearTools());
+            this.App.ShowConfirm(Strings.ConfirmClearCompatTools, () => clearTools());
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearManagedCompatToolsTroubleshooting);
 
         if (ImGui.Button(Strings.ClearNvngxTroubleshootingButton))
         {
-            Program.ClearNvngx();
+            this.App.ShowConfirm("Are you sure you want to clear the Nvngx files?", () => Program.ClearNvngx());
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearNvngxTroubleshooting);
 
@@ -91,12 +91,6 @@ public class SettingsTabTroubleshooting : SettingsTab
             this.App.ShowConfirm(Strings.ConfirmClearDalamud, () => Program.ClearDalamud(true));
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearDalamudFilesTroubleshooting);
-
-        if (ImGui.Button(Strings.ClearDalamudPluginsTroubleshootingButton))
-        {
-            Program.ClearPlugins();
-        }
-        ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.ClearDalamudPluginsTroubleshooting);
 
         if (ImGui.Button(Strings.ClearInstalledPluginsTroubleshootingButton))
         {

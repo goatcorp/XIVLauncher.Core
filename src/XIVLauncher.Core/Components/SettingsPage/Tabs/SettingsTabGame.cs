@@ -16,10 +16,7 @@ public class SettingsTabGame : SettingsTab
     public SettingsTabGame(LauncherApp app)
         : base(app)
     {
-    }
-    public override SettingsEntry[] Entries { get; } =
-    {
-        this.Entries = new SettingsEntry[]
+        Entries = new SettingsEntry[]
         {
             new SettingsEntry<DirectoryInfo>(Strings.GamePathSetting, Strings.GamePathSettingDescription, () => Program.Config.GamePath, x => Program.Config.GamePath = x)
             {
@@ -78,6 +75,8 @@ public class SettingsTabGame : SettingsTab
             },
         };
     }
+
+    public override SettingsEntry[] Entries { get; }
 
     public override string Title => Strings.GameTitle;
 
