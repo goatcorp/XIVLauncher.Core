@@ -387,6 +387,12 @@ namespace XIVLauncher.Core.Resources.Localization {
             }
         }
         
+        internal static string TSPackCreated {
+            get {
+                return ResourceManager.GetString("TSPackCreated", resourceCulture);
+            }
+        }
+        
         internal static string ResetAllTroubleshootingButton {
             get {
                 return ResourceManager.GetString("ResetAllTroubleshootingButton", resourceCulture);

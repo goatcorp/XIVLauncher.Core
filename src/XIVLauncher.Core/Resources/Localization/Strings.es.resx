@@ -800,4 +800,7 @@ Recommended: --force-grab-cursor -f -H (vertical res).</value>
     <data name="ConfirmClearNvngx" xml:space="preserve">
             <value>Are you sure you want to clear the Nvngx files?</value>
         </data>
+    <data name="TSPackCreated" xml:space="preserve">
+            <value>The troubleshooting pack has been created at {0}</value>
+        </data>
 </root>

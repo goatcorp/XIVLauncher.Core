@@ -197,6 +197,9 @@ It should be an absolute path to a folder containing wine64 and wineserver binar
     <data name="GenerateTSPackTroubleshootingButton" xml:space="preserve">
         <value>Generate TSPack</value>
     </data>
+    <data name="TSPackCreated" xml:space="preserve">
+        <value>The troubleshooting pack has been created at {0}</value>
+    </data>
     <data name="ResetAllTroubleshootingButton" xml:space="preserve">
         <value>Clear Everything</value>
     </data>

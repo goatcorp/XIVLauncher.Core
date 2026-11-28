@@ -58,7 +58,8 @@ public class SettingsTabTroubleshooting : SettingsTab
         ImGui.Spacing();
         if (ImGui.Button(Strings.GenerateTSPackTroubleshootingButton))
         {
-            PackGenerator.SavePack(Program.storage);
+            var packPath = PackGenerator.SavePack(Program.storage);
+            this.App.ShowMessage(string.Format(Strings.TSPackCreated, packPath));
             PlatformHelpers.OpenBrowser(Program.storage.GetFolder("logs").FullName);
         }
         ImGui.TextColored(ImGuiColors.DalamudGrey, Strings.GenerateTSPackTroubleshooting);

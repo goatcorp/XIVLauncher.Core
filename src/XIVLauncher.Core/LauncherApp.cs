@@ -164,14 +164,14 @@ public class LauncherApp : Component
 #endif
     }
 
-    public void ShowMessage(string text, string title = "XIVLauncher", string modalButtonText = "OK", Action? modalPressedAction = default)
+    public void ShowMessage(string text, string title = "XIVLauncher", string modalButtonText = null!, Action? modalPressedAction = default)
     {
         if (this.isModalDrawing)
             throw new InvalidOperationException("Cannot open modal while another modal is open");
 
         this.modalText = text;
         this.modalTitle = title;
-        this.modalButtonText = modalButtonText;
+        this.modalButtonText = modalButtonText ?? Strings.OKLabel;
         this.modalHasCancel = false;
         if (modalPressedAction is null)
         {
