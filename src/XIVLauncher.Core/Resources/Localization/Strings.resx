@@ -573,4 +573,10 @@ You may have to reinstall the game.</value>
     <data name="EnableFsyncSettingUnsupportedPlatformValidation" xml:space="preserve">
         <value>FSync is only available on Linux</value>
     </data>
+    <data name="FileDialogBrowse" xml:space="preserve">
+        <value>Browse</value>
+    </data>
+    <data name="FileDialogAllFilesLabel" xml:space="preserve">
+        <value>All Files</value>
+    </data>
 </root>

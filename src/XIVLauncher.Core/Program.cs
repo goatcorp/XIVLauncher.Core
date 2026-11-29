@@ -41,6 +41,10 @@ sealed class Program
     private static string[] mainArgs = [];
     private static LauncherApp launcherApp = null!;
     private static unsafe SDLWindow* window = null!;
+
+    public static unsafe SDLWindow* Window => window;
+
+    public static bool SDLFilePickerOpen;
     private static unsafe SDLGPUDevice* gpuDevice = null!;
     public static unsafe SDLGPUDevice* GPUDevice => gpuDevice;
     private static ImGuiBindings guiBindings = null!;
@@ -89,6 +93,7 @@ sealed class Program
                  .UseCommandLineArgs()
                  .UseIniFile(storage.GetFile("launcher.ini").FullName)
                  .UseTypeParser(new DirectoryInfoParser())
+                 .UseTypeParser(new FileInfoParser())
                  .UseTypeParser(new AddonListParser())
                  .Build();
 

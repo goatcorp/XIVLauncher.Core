@@ -1064,5 +1064,17 @@ namespace XIVLauncher.Core.Resources.Localization {
                 return ResourceManager.GetString("EnableFsyncSettingUnsupportedPlatformValidation", resourceCulture);
             }
         }
+
+        internal static string FileDialogBrowse {
+            get {
+                return ResourceManager.GetString("FileDialogBrowse", resourceCulture);
+            }
+        }
+
+        internal static string FileDialogAllFilesLabel {
+            get {
+                return ResourceManager.GetString("FileDialogAllFilesLabel", resourceCulture);
+            }
+        }
     }
 }

@@ -572,4 +572,10 @@
   <data name="EnableFsyncSettingUnsupportedPlatformValidation" xml:space="preserve">
         <value>FSync 仅在 Linux 系统可用</value>
     </data>
+    <data name="FileDialogAllFilesLabel" xml:space="preserve">
+        <value>All Files</value>
+    </data>
+    <data name="FileDialogBrowse" xml:space="preserve">
+        <value>Browse</value>
+    </data>
 </root>

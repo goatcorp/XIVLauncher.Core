@@ -42,6 +42,8 @@ public class SettingsPage : Page
 
     public override void Draw()
     {
+        ImGui.BeginDisabled(Program.SDLFilePickerOpen);
+
         if (ImGui.BeginTabBar("###settingsTabs"))
         {
             if (string.IsNullOrEmpty(this.searchInput))
@@ -156,5 +158,7 @@ public class SettingsPage : Page
         ImGui.InputTextWithHint("###searchInput", Strings.SearchForSettings, ref this.searchInput, 100);
 
         base.Draw();
+
+        ImGui.EndDisabled();
     }
 }
