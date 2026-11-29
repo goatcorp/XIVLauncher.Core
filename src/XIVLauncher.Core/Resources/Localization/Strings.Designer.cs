@@ -1065,9 +1065,15 @@ namespace XIVLauncher.Core.Resources.Localization {
             }
         }
 
-        internal static string Browse {
+        internal static string FileDialogBrowse {
             get {
-                return ResourceManager.GetString("Browse", resourceCulture);
+                return ResourceManager.GetString("FileDialogBrowse", resourceCulture);
+            }
+        }
+
+        internal static string FileDialogAllFilesLabel {
+            get {
+                return ResourceManager.GetString("FileDialogAllFilesLabel", resourceCulture);
             }
         }
     }

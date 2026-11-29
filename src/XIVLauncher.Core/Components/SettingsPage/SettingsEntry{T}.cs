@@ -15,6 +15,7 @@ public class SettingsEntry<T> : SettingsEntry
     private readonly Action<T?> save;
 
     private static SDLDialogFileCallback? folderCallbackKeepAlive;
+    private static SDLDialogFileCallback? fileCallbackKeepAlive;
 
     public override string Name { get; }
 
@@ -50,7 +51,7 @@ public class SettingsEntry<T> : SettingsEntry
             var nativeBuffer = value?.FullName ?? string.Empty;
 
             var style = ImGui.GetStyle();
-            var browseButtonWidth = ImGui.CalcTextSize(Strings.Browse).X + style.FramePadding.X * 2f;
+            var browseButtonWidth = ImGui.CalcTextSize(Strings.FileDialogBrowse).X + style.FramePadding.X * 2f;
 
             ImGui.PushItemWidth(ImGui.CalcItemWidth() - browseButtonWidth - style.ItemSpacing.X);
 
@@ -62,7 +63,7 @@ public class SettingsEntry<T> : SettingsEntry
             ImGui.PopItemWidth();
             ImGui.SameLine();
 
-            if (ImGui.Button($"{Strings.Browse}###{Id.ToString()}Browse"))
+            if (ImGui.Button($"{Strings.FileDialogBrowse}###{Id.ToString()}Browse"))
             {
                 var entry = this;
 
@@ -88,6 +89,64 @@ public class SettingsEntry<T> : SettingsEntry
 
                     Program.SDLFilePickerOpen = true;
                     SDL.ShowOpenFolderDialog(folderCallbackKeepAlive, null, Program.Window, value?.FullName ?? Program.storage.Root.FullName, true);
+                }
+            }
+        }
+
+        if (type == typeof(FileInfo))
+        {
+            ImGuiHelpers.TextWrapped(this.Name);
+
+            var value = this.Value as FileInfo;
+            var nativeBuffer = value?.FullName ?? string.Empty;
+
+            var style = ImGui.GetStyle();
+            var browseButtonWidth = ImGui.CalcTextSize(Strings.FileDialogBrowse).X + style.FramePadding.X * 2f;
+
+            ImGui.PushItemWidth(ImGui.CalcItemWidth() - browseButtonWidth - style.ItemSpacing.X);
+
+            if (ImGui.InputText($"###{Id.ToString()}", ref nativeBuffer, 10000))
+            {
+                this.InternalValue = !string.IsNullOrEmpty(nativeBuffer) ? new FileInfo(nativeBuffer) : null;
+            }
+
+            ImGui.PopItemWidth();
+            ImGui.SameLine();
+
+            if (ImGui.Button($"{Strings.FileDialogBrowse}###{Id.ToString()}Browse"))
+            {
+                var entry = this;
+
+                unsafe
+                {
+                    // The native dialog invokes the callback later on an SDL thread; keep the
+                    // marshalled delegate alive until the dialog closes.
+                    fileCallbackKeepAlive = (void* userdata, byte** filelist, int filter) =>
+                    {
+                        Program.SDLFilePickerOpen = false;
+
+                        if (filelist != null && filelist[0] != null)
+                        {
+                            var path = Marshal.PtrToStringUTF8((IntPtr)filelist[0]);
+                            if (!string.IsNullOrEmpty(path))
+                            {
+                                entry.InternalValue = new FileInfo(path);
+                            }
+                        }
+
+                        fileCallbackKeepAlive = null;
+                    };
+
+                    var namePtr = (byte*)Marshal.StringToCoTaskMemUTF8(Strings.FileDialogAllFilesLabel);
+                    var patternPtr = (byte*)Marshal.StringToCoTaskMemUTF8("*");
+                    var dlgFilter = new SDLDialogFileFilter { Name = namePtr, Pattern = patternPtr };
+
+                    Program.SDLFilePickerOpen = true;
+                    SDL.ShowOpenFileDialog(fileCallbackKeepAlive, null, Program.Window, &dlgFilter, 1, value?.FullName ?? Program.storage.Root.FullName, false);
+
+                    // SDL copies the filters during the call, so the strings can be freed right after.
+                    Marshal.FreeCoTaskMem((nint)namePtr);
+                    Marshal.FreeCoTaskMem((nint)patternPtr);
                 }
             }
         }

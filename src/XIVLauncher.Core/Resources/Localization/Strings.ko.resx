@@ -571,4 +571,10 @@ ReShade를 사용 중이었다면, 다시 설치해야 합니다.</value>
   <data name="EnableFsyncSettingUnsupportedPlatformValidation" xml:space="preserve">
         <value>FSync는 Linux에서만 사용할 수 있습니다</value>
     </data>
+    <data name="FileDialogAllFilesLabel" xml:space="preserve">
+        <value>All Files</value>
+    </data>
+    <data name="FileDialogBrowse" xml:space="preserve">
+        <value>Browse</value>
+    </data>
 </root>
