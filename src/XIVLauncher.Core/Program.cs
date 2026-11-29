@@ -43,6 +43,8 @@ sealed class Program
     private static unsafe SDLWindow* window = null!;
 
     public static unsafe SDLWindow* Window => window;
+
+    public static bool SDLFilePickerOpen;
     private static unsafe SDLGPUDevice* gpuDevice = null!;
     public static unsafe SDLGPUDevice* GPUDevice => gpuDevice;
     private static ImGuiBindings guiBindings = null!;

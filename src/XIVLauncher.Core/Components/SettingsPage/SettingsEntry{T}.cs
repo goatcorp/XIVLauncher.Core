@@ -72,6 +72,8 @@ public class SettingsEntry<T> : SettingsEntry
                     // marshalled delegate alive until the dialog closes.
                     folderCallbackKeepAlive = (void* userdata, byte** filelist, int filter) =>
                     {
+                        Program.SDLFilePickerOpen = false;
+
                         if (filelist != null && filelist[0] != null)
                         {
                             var path = Marshal.PtrToStringUTF8((IntPtr)filelist[0]);
@@ -84,6 +86,7 @@ public class SettingsEntry<T> : SettingsEntry
                         folderCallbackKeepAlive = null;
                     };
 
+                    Program.SDLFilePickerOpen = true;
                     SDL.ShowOpenFolderDialog(folderCallbackKeepAlive, null, Program.Window, value?.FullName ?? Program.storage.Root.FullName, true);
                 }
             }
