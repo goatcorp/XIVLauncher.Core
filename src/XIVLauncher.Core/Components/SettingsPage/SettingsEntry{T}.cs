@@ -1,4 +1,7 @@
+using System.Runtime.InteropServices;
+
 using Hexa.NET.ImGui;
+using Hexa.NET.SDL3;
 
 using XIVLauncher.Common;
 using XIVLauncher.Common.Util;
@@ -10,6 +13,8 @@ public class SettingsEntry<T> : SettingsEntry
 {
     private readonly Func<T?> load;
     private readonly Action<T?> save;
+
+    private static SDLDialogFileCallback? folderCallbackKeepAlive;
 
     public override string Name { get; }
 
@@ -59,7 +64,28 @@ public class SettingsEntry<T> : SettingsEntry
 
             if (ImGui.Button($"{Strings.Browse}###{Id.ToString()}Browse"))
             {
-                // TODO: open folder file dialog (next item)
+                var entry = this;
+
+                unsafe
+                {
+                    // The native dialog invokes the callback later on an SDL thread; keep the
+                    // marshalled delegate alive until the dialog closes.
+                    folderCallbackKeepAlive = (void* userdata, byte** filelist, int filter) =>
+                    {
+                        if (filelist != null && filelist[0] != null)
+                        {
+                            var path = Marshal.PtrToStringUTF8((IntPtr)filelist[0]);
+                            if (!string.IsNullOrEmpty(path))
+                            {
+                                entry.InternalValue = new DirectoryInfo(path);
+                            }
+                        }
+
+                        folderCallbackKeepAlive = null;
+                    };
+
+                    SDL.ShowOpenFolderDialog(folderCallbackKeepAlive, null, Program.Window, value?.FullName ?? Program.storage.Root.FullName, true);
+                }
             }
         }
         else if (type == typeof(string))
