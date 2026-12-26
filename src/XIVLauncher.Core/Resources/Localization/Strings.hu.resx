@@ -166,7 +166,7 @@ Ez egy abszolút útvonal, amely egy olyan könyvtárra mutat, ami egy wine64- �
         <value>WINE és DXVK ürítése</value>
     </data>
   <data name="ClearDalamudTroubleshooting" xml:space="preserve">
-        <value>A Dalamudhoz tartozó összes fájl és könyvtár törlése. A beállítások megmaradnak, de minden bővítmény – beleértve az egyéni adattárakból származókat is – eltávolításra kerül.</value>
+        <value>A Dalamudhoz tartozó összes fájl és könyvtár törlése. A beállítások megmaradnak, de minden bővítmény – beleértve az egyéni tárolókból származókat is – eltávolításra kerül.</value>
     </data>
   <data name="ClearDalamudTroubleshootingButton" xml:space="preserve">
         <value>Dalamud ürítése</value>
@@ -341,7 +341,7 @@ Külső programok nem futtathatók (pl.: gamescope -- %command%). Flatpak argume
         <value>Váltás egy másik Dalamud-ágra. Javasolt a „stable” ágon maradni.</value>
     </data>
   <data name="OpenRepositoryButton" xml:space="preserve">
-        <value>Adattár megnyitása</value>
+        <value>Tároló megnyitása</value>
     </data>
   <data name="JoinDiscordButton" xml:space="preserve">
         <value>Csatlakozás a Discord-szerverhez</value>
@@ -450,7 +450,7 @@ Ha szeretnéd újratelepíteni a FFXIV-t, akkor először ki kell kapcsolnod az 
         <value>A játék indítása bővítmények nélkül</value>
     </data>
   <data name="LaunchWithNoCustomPluginsButton" xml:space="preserve">
-        <value>A játék indítása egyéni adattáras bővítmények nélkül</value>
+        <value>A játék indítása egyéni tárolós bővítmények nélkül</value>
     </data>
   <data name="PatchWithoutLaunchingButton" xml:space="preserve">
         <value>A játék frissítése indítás nélkül</value>
